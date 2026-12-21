@@ -1,14 +1,17 @@
+import Image from "next/image";
 import type { ReactElement } from "react";
+import { photos } from "@/assets/photos";
 import type { Dictionary } from "@/content/dictionary";
 import { buttonOutline, buttonPrimary, displayHeading } from "@/features/ui/styles";
 
 interface HeroProps {
   readonly texts: Dictionary["hero"];
+  readonly alt: string;
 }
 
 const cta = "max-w-70 flex-[1_1_200px]";
 
-export function Hero({ texts }: HeroProps): ReactElement {
+export function Hero({ texts, alt }: HeroProps): ReactElement {
   return (
     <section className="mx-auto flex max-w-340 flex-wrap items-end gap-x-14 gap-y-8 px-5 pt-8 pb-12">
       <div className="flex min-w-0 flex-[1_1_560px] flex-col gap-5">
@@ -24,12 +27,16 @@ export function Hero({ texts }: HeroProps): ReactElement {
           </a>
         </div>
       </div>
-      {/* Stands in for the hero photo in the design until real photos exist. */}
-      <div aria-hidden="true" className="hidden aspect-[4/5] max-h-170 min-w-0 flex-[1_1_440px] flex-col overflow-hidden rounded bg-navy md:flex">
-        <div className="bg-alkhan-deep flex-1" />
-        <div className="h-9 border-t-2 border-ink bg-gold pt-1">
-          <div className="bg-alkhan-large h-7" />
-        </div>
+      <div className="relative aspect-[4/5] max-h-170 min-w-0 flex-[1_1_440px] overflow-hidden rounded bg-mist">
+        <Image
+          src={photos.hero}
+          alt={alt}
+          fill
+          preload
+          placeholder="blur"
+          sizes="(min-width: 1360px) 600px, (min-width: 1040px) 45vw, 100vw"
+          className="object-cover"
+        />
       </div>
     </section>
   );

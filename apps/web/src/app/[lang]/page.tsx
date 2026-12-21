@@ -17,11 +17,11 @@ export default async function HomePage({ params }: PageProps<"/[lang]">): Promis
     <>
       <SiteHeader lang={lang} texts={t.header} />
       <main className="flex-1">
-        <Hero texts={t.hero} />
+        <Hero texts={t.hero} alt={t.photos.hero} />
         <AlkhanStrip size="large" />
-        <MenuSection lang={lang} texts={t.menu} />
+        <MenuSection lang={lang} texts={t.menu} photoAlts={t.photos.categories} />
         <BookingSection lang={lang} texts={t.booking} errors={t.errors} />
-        <VisitSection texts={t.visit} />
+        <VisitSection texts={t.visit} alt={t.photos.interior} />
       </main>
       <SiteFooter texts={t.footer} />
     </>

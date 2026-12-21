@@ -1,8 +1,9 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Unbounded Variable", sans-serif;
-  --font-sans: "Golos Text Variable", sans-serif;
+  /* One family for both roles: headings use its heavy weights. Rubik draws Ө and Ү properly. */
+  --font-display: "Rubik Variable", sans-serif;
+  --font-sans: "Rubik Variable", sans-serif;
 
   --color-navy: #17325e;
   --color-navy-deep: #24477e;
@@ -23,10 +24,6 @@
 
 @utility bg-alkhan-small {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Cpath d='M0 10.75H12M1.25 10.75V1.25H10.75V7.5H4.5V4.5H7.5' fill='none' stroke='%23E2A530' stroke-width='1.5'/%3E%3C/svg%3E");
-}
-
-@utility bg-alkhan-deep {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M0 49H56M7 49V7H49V35H21V21H35' fill='none' stroke='%2324477E' stroke-width='6'/%3E%3C/svg%3E");
 }
 
 @layer base {

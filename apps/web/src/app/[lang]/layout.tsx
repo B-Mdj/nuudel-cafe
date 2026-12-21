@@ -1,5 +1,4 @@
-import "@fontsource-variable/golos-text/index.css";
-import "@fontsource-variable/unbounded/index.css";
+import "@fontsource-variable/rubik/index.css";
 import "../globals.css";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";

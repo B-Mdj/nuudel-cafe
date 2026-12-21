@@ -30,7 +30,7 @@ Demo website for a **fictional** Mongolian café in Ulaanbaatar, "Нүүдэл".
 ## Web
 
 - Next.js docs for the installed version are in `node_modules/next/dist/docs`. Read the relevant page before using an API; they change between versions.
-- Server Components by default. Tailwind v4 theme tokens live in `src/app/globals.css`: `font-display` is Unbounded, `font-sans` is Golos Text. Both cover Ө and Ү.
+- Server Components by default. Tailwind v4 theme tokens live in `src/app/globals.css`: `font-display` and `font-sans` are both Rubik, chosen because it draws Ө and Ү properly.
 
 ## Checks
 

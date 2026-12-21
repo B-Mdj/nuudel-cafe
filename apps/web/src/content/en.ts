@@ -72,6 +72,16 @@ export const en: Dictionary = {
   footer: {
     text: "This is a demo site for a fictional café. Orders and payments are not real.",
     madeBy: "Made by Myagmardorj",
+    photoCredit: "Photos: Unsplash",
+  },
+  photos: {
+    hero: "Hand-folded buuz lined up in a steamer basket",
+    interior: "A dim café interior with wooden tables and green plants",
+    categories: {
+      classics: "Freshly folded raw dumplings in neat rows",
+      bakery: "Fried dough, torn open to show the soft inside",
+      drinks: "Milk being poured into black tea in a glass mug",
+    },
   },
   cart: {
     title: "Your cart",

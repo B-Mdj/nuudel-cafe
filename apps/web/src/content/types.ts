@@ -65,7 +65,13 @@ export interface Dictionary {
     readonly hours: readonly { readonly day: string; readonly time: string }[];
     readonly call: string;
   };
-  readonly footer: { readonly text: string; readonly madeBy: string };
+  readonly footer: { readonly text: string; readonly madeBy: string; readonly photoCredit: string };
+  /** Alt text for the photos. */
+  readonly photos: {
+    readonly hero: string;
+    readonly interior: string;
+    readonly categories: { readonly classics: string; readonly bakery: string; readonly drinks: string };
+  };
   readonly cart: {
     readonly title: string;
     readonly close: string;
