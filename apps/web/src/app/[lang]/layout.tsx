@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import type { ReactElement } from "react";
 import { dictionary, isLocale, locales } from "@/content/dictionary";
 import { CartProvider } from "@/features/cart/CartProvider";
+import { RememberLocale } from "@/features/layout/RememberLocale";
 
 export const dynamicParams = false;
 
@@ -19,7 +20,9 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
   return {
     title: meta.title,
     description: meta.description,
-    alternates: { languages: Object.fromEntries(locales.map((locale) => [locale, `/${locale}`])) },
+    alternates: {
+      languages: { ...Object.fromEntries(locales.map((locale) => [locale, `/${locale}`])), "x-default": "/" },
+    },
   };
 }
 
@@ -30,6 +33,7 @@ export default async function LocaleLayout({ params, children }: LayoutProps<"/[
   return (
     <html lang={lang}>
       <body className="flex min-h-dvh flex-col bg-paper font-sans text-ink antialiased">
+        <RememberLocale lang={lang} />
         <CartProvider lang={lang} texts={{ cart, qpay, errors }}>
           {children}
         </CartProvider>
