@@ -1,6 +1,5 @@
 "use client";
 
-import { createBookingSchema } from "@nuudel/shared";
 import type { Locale } from "@nuudel/shared";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -9,15 +8,17 @@ import type { Dictionary } from "@/content/dictionary";
 import { createBooking } from "@/lib/api";
 import type { ApiFailure } from "@/lib/api";
 import { fill } from "@/lib/fill";
-import { digitCount, failureFields, failureMessage, issueFields } from "@/lib/form-errors";
+import { digitCount, failureFields, failureMessage } from "@/lib/form-errors";
 import { writeSessionValue } from "@/lib/session-value";
 import { BOOKING_CONFIRMATION_KEY } from "./booking-confirmation";
 import type { BookingConfirmation } from "./booking-confirmation";
+import { validateBooking } from "./booking-validation";
+import type { BookingField, BookingValues } from "./booking-validation";
 import { useToday } from "./useToday";
 
-type FieldName = "date" | "time" | "guests" | "name" | "phone" | "note";
+type FieldName = BookingField;
 type FieldErrors = Readonly<Record<FieldName, string | null>>;
-type Values = Readonly<Record<FieldName, string>>;
+type Values = BookingValues;
 
 const SHOWN_FIELDS: ReadonlySet<string> = new Set<FieldName>(["date", "time", "guests", "name", "phone", "note"]);
 const NO_ERRORS: FieldErrors = { date: null, time: null, guests: null, name: null, phone: null, note: null };
@@ -56,24 +57,21 @@ export function useBookingForm(lang: Locale, texts: Dictionary["booking"], apiEr
 
   // The date defaults to today, which is only known once the page runs in the browser.
   const values = { ...entered, date: entered.date || today };
-  const note = values.note.trim();
-  const input = { ...values, guests: Number(values.guests), note: note === "" ? undefined : note };
-  const parsed = createBookingSchema.safeParse(input);
-  const bad = new Set([...(parsed.success ? [] : issueFields(parsed.error)), ...failureFields(failure)]);
-  // ISO dates sort as strings. The API checks this too, against its own clock.
-  if (today !== "" && values.date < today) bad.add("date");
+  const check = validateBooking(values, today);
+  const bad = new Set([...(check.ok ? [] : check.bad), ...failureFields(failure)]);
 
   async function send(): Promise<void> {
-    if (!parsed.success) return;
+    if (!check.ok) return;
+    const { booking } = check;
     setSubmitting(true);
     setFailure(null);
-    const result = await createBooking(parsed.data);
+    const result = await createBooking(booking);
     if (!result.ok) {
       setSubmitting(false);
       return setFailure(result.error);
     }
     const { reference } = result.data;
-    const confirmation: BookingConfirmation = { reference, name: parsed.data.name, date: parsed.data.date, time: parsed.data.time, guests: parsed.data.guests };
+    const confirmation: BookingConfirmation = { reference, name: booking.name, date: booking.date, time: booking.time, guests: booking.guests };
     writeSessionValue(BOOKING_CONFIRMATION_KEY, confirmation);
     router.push(`/${lang}/booking`);
   }
