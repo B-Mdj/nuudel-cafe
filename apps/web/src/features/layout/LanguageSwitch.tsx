@@ -22,7 +22,7 @@ export function LanguageSwitch({ lang, path, label }: LanguageSwitchProps): Reac
             hrefLang={locale}
             lang={locale}
             aria-current={current ? "page" : undefined}
-            className={`flex h-10 min-w-11 items-center justify-center text-sm font-semibold uppercase ${
+            className={`flex h-11 min-w-11 items-center justify-center text-sm font-semibold uppercase ${
               current ? "bg-ink text-paper" : "text-ink hover:bg-mist/50"
             }`}
           >

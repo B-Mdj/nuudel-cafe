@@ -15,7 +15,7 @@ export function SiteFooter({ texts }: SiteFooterProps): ReactElement {
         </div>
         <div className="flex flex-col items-start gap-1 text-[15px] sm:items-end">
           <p>{texts.madeBy}</p>
-          <a href="https://unsplash.com" className="text-mist underline hover:text-paper">
+          <a href="https://unsplash.com" className="inline-flex min-h-11 items-center text-mist underline hover:text-paper">
             {texts.photoCredit}
           </a>
         </div>

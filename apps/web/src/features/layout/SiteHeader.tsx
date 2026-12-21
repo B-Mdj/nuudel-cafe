@@ -10,7 +10,7 @@ interface SiteHeaderProps {
   readonly texts: Dictionary["header"];
 }
 
-const navLink = "py-2.5 whitespace-nowrap text-ink no-underline hover:text-navy hover:underline";
+const navLink = "inline-flex min-h-11 items-center whitespace-nowrap text-ink no-underline hover:text-navy hover:underline";
 
 function NavLinks({ texts }: { readonly texts: Dictionary["header"] }): ReactElement {
   return (
