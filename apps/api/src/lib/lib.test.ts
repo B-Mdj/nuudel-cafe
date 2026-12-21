@@ -4,7 +4,6 @@ import { HttpError } from "./http-error";
 import { parseBody } from "./parse-body";
 import { parseConfig } from "./parse-config";
 import { priceOrder } from "./price-order";
-import { todayInUlaanbaatar } from "./ulaanbaatar-date";
 
 describe("priceOrder", () => {
   it("totals from menu prices", () => {
@@ -29,13 +28,6 @@ describe("parseBody", () => {
         },
       }),
     );
-  });
-});
-
-describe("todayInUlaanbaatar", () => {
-  it("rolls over at 16:00 UTC", () => {
-    expect(todayInUlaanbaatar(Date.parse("2026-12-31T15:59:59Z"))).toBe("2026-12-31");
-    expect(todayInUlaanbaatar(Date.parse("2026-12-31T16:00:00Z"))).toBe("2027-01-01");
   });
 });
 

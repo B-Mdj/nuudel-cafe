@@ -1,10 +1,9 @@
-import { createBookingSchema, makeRef } from "@nuudel/shared";
+import { createBookingSchema, makeRef, todayInUlaanbaatar } from "@nuudel/shared";
 import type { BookingCreated } from "@nuudel/shared";
 import { Router } from "express";
 import { insertBooking } from "../db/bookings";
 import { HttpError } from "../lib/http-error";
 import { parseBody } from "../lib/parse-body";
-import { todayInUlaanbaatar } from "../lib/ulaanbaatar-date";
 
 export const bookingsRouter: Router = Router();
 
