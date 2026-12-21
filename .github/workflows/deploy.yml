@@ -36,7 +36,7 @@ jobs:
 
   deploy:
     needs: check
-    # Off until the D1 database and the repo variables exist. See README.
+    # Off until the D1 database and the repo variables exist.
     if: vars.DEPLOY_ENABLED == 'true'
     runs-on: ubuntu-latest
     env:
