@@ -24,7 +24,7 @@ export function pickupOptions(now: number): PickupOptions {
   const asap = now >= OPENS && now + PREP_MINUTES <= KITCHEN_CLOSES;
   const earliest = Math.ceil((now + LEAD_MINUTES) / STEP_MINUTES) * STEP_MINUTES;
   const times: string[] = [];
-  for (let t = Math.max(OPENS + LEAD_MINUTES, earliest); t <= LAST_PICKUP; t += STEP_MINUTES) {
+  for (let t = Math.max(OPENS, earliest); t <= LAST_PICKUP; t += STEP_MINUTES) {
     times.push(formatClock(t));
   }
   return { asap, times };

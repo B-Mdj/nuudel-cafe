@@ -31,10 +31,10 @@ describe("pickup slots", () => {
     expect(times.at(-1)).toBe("21:00");
   });
 
-  it("starts at 10:30 before opening, without asap", () => {
+  it("starts at 10:00 before opening, without asap", () => {
     const { asap, times } = pickupOptions(8 * 60);
     expect(asap).toBe(false);
-    expect(times[0]).toBe("10:30");
+    expect(times[0]).toBe("10:00");
   });
 
   it("offers nothing after the kitchen closes", () => {
