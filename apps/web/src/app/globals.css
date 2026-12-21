@@ -1,0 +1,6 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Unbounded Variable", sans-serif;
+  --font-sans: "Golos Text Variable", sans-serif;
+}

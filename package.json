@@ -1,0 +1,31 @@
+{
+  "name": "nuudel-cafe",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n web,api -c magenta,yellow \"npm run dev -w @nuudel/web\" \"npm run dev -w @nuudel/api\"",
+    "build": "npm run build --workspaces --if-present",
+    "lint": "eslint .",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "vitest run",
+    "db:migrate:local": "npm run db:migrate:local -w @nuudel/api",
+    "db:migrate:remote": "npm run db:migrate:remote -w @nuudel/api",
+    "deploy:web": "npm run deploy -w @nuudel/web",
+    "deploy:api": "npm run deploy -w @nuudel/api"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.3",
+    "typescript": "~6.0",
+    "typescript-eslint": "^8.76.0",
+    "vitest": "^5.1.2"
+  }
+}

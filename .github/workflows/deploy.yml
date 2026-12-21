@@ -1,0 +1,56 @@
+name: CI and deploy
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# Never cancel a run halfway through a migration or deploy.
+concurrency:
+  group: deploy-main
+  cancel-in-progress: false
+
+env:
+  # Inlined into the client bundle at build time.
+  NEXT_PUBLIC_API_URL: ${{ vars.NEXT_PUBLIC_API_URL }}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      # This build is never deployed, so it must pass before the variable is configured.
+      NEXT_PUBLIC_API_URL: ${{ vars.NEXT_PUBLIC_API_URL || 'http://localhost:8787' }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+
+  deploy:
+    needs: check
+    # Off until the D1 database and the repo variables exist. See README.
+    if: vars.DEPLOY_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - name: Require NEXT_PUBLIC_API_URL
+        run: test -n "$NEXT_PUBLIC_API_URL"
+      - run: npm ci
+      - run: npm run db:migrate:remote
+      - run: npm run deploy:api
+      - run: npm run deploy:web

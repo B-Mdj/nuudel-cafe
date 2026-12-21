@@ -1,0 +1,2 @@
+# Copy to .dev.vars so `npm run preview` loads Next's development .env files.
+NEXTJS_ENV=development

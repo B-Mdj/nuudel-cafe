@@ -1,0 +1,11 @@
+# Copy to .dev.vars only if you want live QPay locally. Without it the API runs in mock mode.
+# In production set these with `npx wrangler secret put <NAME>`.
+# All three credentials must be set together; a partial set stops the API from starting.
+QPAY_USERNAME=
+QPAY_PASSWORD=
+QPAY_INVOICE_CODE=
+
+# Optional. Defaults to https://merchant.qpay.mn/v2
+QPAY_BASE_URL=
+
+# WEB_ORIGIN is not a secret: production reads it from wrangler.jsonc, and `npm run dev` sets http://localhost:3000.

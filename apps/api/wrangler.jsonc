@@ -1,0 +1,28 @@
+{
+	"$schema": "../../node_modules/wrangler/config-schema.json",
+	"name": "nuudel-api",
+	"main": "src/worker.ts",
+	"compatibility_date": "2026-12-16",
+	// On by default since compatibility date 2026-08-04. Listed so the Express dependency on it is explicit.
+	"compatibility_flags": [
+		"nodejs_compat"
+	],
+	"observability": {
+		"enabled": true
+	},
+	"dev": {
+		"port": 8787
+	},
+	"vars": {
+		// The deployed web origin. `npm run dev` overrides it.
+		"WEB_ORIGIN": "https://nuudel-web.mbrrnt777.workers.dev"
+	},
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "nuudel-db",
+			"database_id": "873ae983-7bf7-473a-844f-ae5994aa2f11",
+			"migrations_dir": "migrations"
+		}
+	]
+}
