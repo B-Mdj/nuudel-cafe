@@ -3,7 +3,7 @@ import type { Dictionary } from "./types";
 export const en: Dictionary = {
   meta: {
     title: "Nuudel Café",
-    description: "A demo website for a fictional café in Ulaanbaatar.",
+    description: "Home-style Mongolian food in central Ulaanbaatar. Order ahead and pay with QPay, or book a table. A demo site for a fictional café.",
   },
   header: {
     navLabel: "Main",

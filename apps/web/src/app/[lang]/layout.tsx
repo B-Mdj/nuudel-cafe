@@ -1,13 +1,16 @@
 import "@fontsource-variable/rubik/index.css";
 import "../globals.css";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import type { ReactElement } from "react";
 import { dictionary, isLocale, locales } from "@/content/dictionary";
 import { CartProvider } from "@/features/cart/CartProvider";
 import { RememberLocale } from "@/features/layout/RememberLocale";
+import { SITE_URL } from "@/lib/site";
 
 export const dynamicParams = false;
+
+export const viewport: Viewport = { themeColor: "#17325E" };
 
 export function generateStaticParams(): { lang: string }[] {
   return locales.map((lang) => ({ lang }));
@@ -18,8 +21,18 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
   if (!isLocale(lang)) return {};
   const { meta } = dictionary[lang];
   return {
+    metadataBase: new URL(SITE_URL),
     title: meta.title,
     description: meta.description,
+    openGraph: {
+      type: "website",
+      siteName: meta.title,
+      title: meta.title,
+      description: meta.description,
+      url: `/${lang}`,
+      locale: lang === "mn" ? "mn_MN" : "en_US",
+    },
+    twitter: { card: "summary_large_image", title: meta.title, description: meta.description },
     alternates: {
       languages: { ...Object.fromEntries(locales.map((locale) => [locale, `/${locale}`])), "x-default": "/" },
     },
