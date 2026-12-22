@@ -29,7 +29,7 @@ export function MenuCategoryBlock({ category, lang, texts, photo, lead = false }
   return (
     <div className={`grid gap-x-8 gap-y-6 ${photo ? photoGrid : ""}`}>
       {photo ? (
-        <div className={`relative overflow-hidden rounded ${photoShape}`}>
+        <div className={`photo-drift relative overflow-hidden rounded ${photoShape}`}>
           <Image
             src={photo.src}
             alt={photo.alt}

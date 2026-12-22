@@ -10,19 +10,23 @@ interface SiteHeaderProps {
   readonly texts: Dictionary["header"];
 }
 
-const navLink = "inline-flex min-h-11 min-w-11 items-center justify-center whitespace-nowrap text-ink no-underline hover:text-navy hover:underline";
+const navLink =
+  "group inline-flex min-h-11 min-w-11 items-center justify-center whitespace-nowrap text-ink no-underline hover:text-navy";
+
+const navUnderline =
+  "relative after:absolute after:inset-x-0 after:-bottom-1 after:h-0.5 after:origin-left after:scale-x-0 after:bg-gold forced-colors:after:bg-[LinkText] after:transition-[scale] after:duration-200 after:ease-settle group-hover:after:scale-x-100 motion-reduce:after:transition-none";
 
 function NavLinks({ texts }: { readonly texts: Dictionary["header"] }): ReactElement {
   return (
     <>
       <a href="#menu" className={navLink}>
-        {texts.menu}
+        <span className={navUnderline}>{texts.menu}</span>
       </a>
       <a href="#book" className={navLink}>
-        {texts.book}
+        <span className={navUnderline}>{texts.book}</span>
       </a>
       <a href="#visit" className={navLink}>
-        {texts.visit}
+        <span className={navUnderline}>{texts.visit}</span>
       </a>
     </>
   );

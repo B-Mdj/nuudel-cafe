@@ -42,7 +42,7 @@ export function VisitSection({ texts, alt }: VisitSectionProps): ReactElement {
             <span className="font-semibold tabular-nums">{CAFE_PHONE.display}</span>
           </div>
         </div>
-        <div className="relative aspect-[3/2] overflow-hidden rounded bg-mist">
+        <div className="photo-drift relative aspect-[3/2] overflow-hidden rounded bg-mist">
           <Image
             src={photos.interior}
             alt={alt}

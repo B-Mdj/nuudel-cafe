@@ -44,7 +44,7 @@ export function QPayDialog({ lang, texts }: QPayDialogProps): ReactElement {
       aria-labelledby="qpay-title"
       // Esc while waiting goes back to the cart; once paid, the cart is already empty.
       onClose={() => payment && endPayment(!paid)}
-      className="m-auto w-[min(calc(100%-32px),420px)] max-w-none overflow-hidden rounded-md bg-paper p-0 text-ink backdrop:bg-ink/60"
+      className="dialog-pop m-auto w-[min(calc(100%-32px),420px)] max-w-none overflow-hidden rounded-md bg-paper p-0 text-ink backdrop:bg-ink/60"
     >
       <div className="on-dark flex items-center justify-between gap-3 bg-navy py-3.5 pr-4 pl-5 text-paper">
         <h2 id="qpay-title" className="font-display text-lg font-extrabold">

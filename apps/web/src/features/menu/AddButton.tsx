@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import type { ReactElement } from "react";
 import { useCart } from "@/features/cart/cart-context";
+import { TickMark } from "@/features/ui/TickMark";
 
 const ADDED_FOR_MS = 1400;
 
@@ -38,10 +39,11 @@ export function AddButton({ id, label, addedLabel, ariaLabel }: AddButtonProps):
           setAddedAt(Date.now());
         }}
         aria-label={ariaLabel}
-        className={`min-h-11 min-w-28 flex-none rounded border px-3.5 text-[15px] font-semibold transition-[color,background-color,border-color,scale] duration-150 motion-safe:active:scale-[0.97] ${
+        className={`inline-flex min-h-11 min-w-32 flex-none items-center justify-center gap-1.5 rounded border px-2 text-[15px] font-semibold transition-[color,background-color,border-color,scale] duration-150 motion-safe:active:scale-[0.97] ${
           added ? "border-pine bg-pine text-paper" : "border-mist/60 text-paper hover:border-gold hover:bg-gold hover:text-ink"
         }`}
       >
+        {added ? <TickMark size={14} /> : null}
         {added ? addedLabel : label}
       </button>
     </>

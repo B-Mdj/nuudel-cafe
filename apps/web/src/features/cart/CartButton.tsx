@@ -25,9 +25,11 @@ export function CartButton({ label, ariaLabel }: CartButtonProps): ReactElement 
         <path d="M9 8V6a3 3 0 0 1 6 0v2" />
       </svg>
       <span className="hidden lg:inline">{label}</span>
+      {/* The key remounts the badge, which replays its pop each time the count changes. */}
       <span
+        key={summary.count}
         aria-hidden="true"
-        className={`flex h-6 min-w-6 items-center justify-center rounded-full px-1.5 text-[13px] font-bold text-ink tabular-nums ${hasItems ? "bg-gold" : "bg-mist"}`}
+        className={`flex h-6 min-w-6 items-center justify-center rounded-full px-1.5 text-[13px] font-bold text-ink tabular-nums ${hasItems ? "count-pop bg-gold" : "bg-mist"}`}
       >
         {summary.count}
       </span>

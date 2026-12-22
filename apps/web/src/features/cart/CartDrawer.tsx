@@ -28,7 +28,7 @@ export function CartDrawer({ lang, texts, errors }: CartDrawerProps): ReactEleme
       onClick={(event) => {
         if (event.target === event.currentTarget) closeCart();
       }}
-      className="drawer fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-[min(100%,440px)] max-w-none bg-paper p-0 text-ink backdrop:bg-ink/60"
+      className="drawer fixed z-30 inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-[min(100%,440px)] max-w-none bg-paper p-0 text-ink backdrop:bg-ink/60"
     >
       <div className="flex h-full flex-col">
         <div className="flex items-center justify-between gap-3 border-b-2 border-ink px-5 py-4">

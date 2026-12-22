@@ -15,7 +15,7 @@ const alignLeft = "lg:pl-[max(1.25rem,calc((100%-85rem)/2+1.25rem))]";
 export function Hero({ texts, alt }: HeroProps): ReactElement {
   return (
     <section className={`grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-x-14 ${alignLeft}`}>
-      <div className="flex flex-col items-start justify-center px-5 pt-9 pb-10 lg:px-0 lg:py-16">
+      <div className="hero-rise flex flex-col items-start justify-center px-5 pt-9 pb-10 lg:px-0 lg:py-16">
         <h1 className={`${displayHeading} text-[clamp(36px,4.4vw,64px)] text-navy`}>{texts.title}</h1>
         <p className="mt-5 max-w-[36ch] text-lg leading-normal">{texts.line}</p>
         <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-2">
@@ -31,7 +31,7 @@ export function Hero({ texts, alt }: HeroProps): ReactElement {
         </div>
         <p className="mt-8 text-[15px] text-slate-dark tabular-nums lg:mt-12">{texts.info}</p>
       </div>
-      <div className="relative aspect-[4/3] bg-mist lg:aspect-auto lg:min-h-[clamp(520px,46vw,700px)]">
+      <div className="hero-photo relative aspect-[4/3] overflow-hidden bg-mist lg:aspect-auto lg:min-h-[clamp(520px,46vw,700px)]">
         <Image
           src={photos.hero}
           alt={alt}

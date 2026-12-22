@@ -15,6 +15,9 @@
   --color-pine: #3e6b57;
   --color-slate: #4a5262;
   --color-slate-dark: #3b4250;
+
+  --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 /* Alkhan hee (hammer pattern) tile, drawn as a repeating background. */
@@ -66,25 +69,167 @@
     border-color: var(--color-ink);
     box-shadow: 0 0 0 3px var(--color-gold);
   }
-
-  .drawer[open] {
-    animation: drawer-in 0.28s ease-out;
-  }
-}
-
-@keyframes drawer-in {
-  from {
-    transform: translateX(40px);
-    opacity: 0.4;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
+}
+
+/* Motion. Everything below is an enhancement: without it, each element is simply in its final state. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-rise > * {
+    animation: rise 0.6s var(--ease-settle) backwards;
+  }
+
+  .hero-rise > :nth-child(2) {
+    animation-delay: 0.07s;
+  }
+
+  .hero-rise > :nth-child(3) {
+    animation-delay: 0.14s;
+  }
+
+  .hero-rise > :nth-child(4) {
+    animation-delay: 0.21s;
+  }
+
+  .hero-photo img {
+    animation: photo-settle 0.9s var(--ease-settle);
+  }
+
+  .band-draw {
+    animation: band-draw 0.9s var(--ease-settle) backwards;
+  }
+
+  .count-pop {
+    animation: count-pop 0.35s var(--ease-settle);
+  }
+
+  .tick-draw {
+    stroke-dasharray: 1;
+    animation: tick-draw 0.35s var(--ease-settle) 0.1s backwards;
+  }
+
+  .dialog-pop[open] {
+    animation: dialog-in 0.25s var(--ease-settle);
+  }
+
+  .dialog-pop[open]::backdrop {
+    animation: fade-in 0.25s ease;
+  }
+
+  /* `display` and `overlay` keep the closing drawer on screen until it has slid out. */
+  .drawer {
+    translate: 100% 0;
+    transition:
+      translate 0.22s var(--ease-drawer),
+      overlay 0.22s allow-discrete,
+      display 0.22s allow-discrete;
+  }
+
+  /* While it slides out it is closed but still on screen. */
+  .drawer:not([open]) {
+    pointer-events: none;
+  }
+
+  .drawer::backdrop {
+    opacity: 0;
+    transition:
+      opacity 0.22s ease,
+      overlay 0.22s allow-discrete,
+      display 0.22s allow-discrete;
+  }
 
   .drawer[open] {
-    animation: none;
+    translate: 0 0;
+    transition-duration: 0.35s;
+  }
+
+  .drawer[open]::backdrop {
+    opacity: 1;
+  }
+
+  @starting-style {
+    .drawer[open] {
+      translate: 100% 0;
+    }
+
+    .drawer[open]::backdrop {
+      opacity: 0;
+    }
+  }
+
+  /* The frame names the timeline: its overflow would otherwise make it the scroller that view() measures. */
+  @supports (animation-timeline: view()) {
+    .photo-drift {
+      view-timeline: --photo-drift;
+    }
+
+    .photo-drift img {
+      scale: 1.1;
+      /* The scroll position sets the pace. The build strips `auto`, so give a non-zero duration instead. */
+      animation: photo-drift 1ms linear both;
+      animation-timeline: --photo-drift;
+    }
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+}
+
+@keyframes photo-settle {
+  from {
+    scale: 1.07;
+  }
+}
+
+@keyframes band-draw {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes count-pop {
+  from {
+    scale: 1.45;
+  }
+}
+
+@keyframes tick-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    scale: 0.96;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes photo-drift {
+  from {
+    translate: 0 -4%;
+  }
+
+  to {
+    translate: 0 4%;
   }
 }
