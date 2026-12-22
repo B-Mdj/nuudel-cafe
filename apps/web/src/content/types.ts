@@ -12,7 +12,8 @@ export interface Dictionary {
     readonly languageLabel: string;
   };
   readonly hero: {
-    readonly eyebrow: string;
+    /** District and opening hours. */
+    readonly info: string;
     readonly title: string;
     readonly line: string;
     readonly ctaMenu: string;
@@ -57,7 +58,6 @@ export interface Dictionary {
     };
   };
   readonly visit: {
-    readonly title: string;
     readonly address: string;
     readonly city: string;
     readonly walkIn: string;
@@ -70,7 +70,7 @@ export interface Dictionary {
   readonly photos: {
     readonly hero: string;
     readonly interior: string;
-    readonly categories: { readonly classics: string; readonly bakery: string; readonly drinks: string };
+    readonly categories: { readonly classics: string; readonly bakery: string };
   };
   readonly cart: {
     readonly title: string;

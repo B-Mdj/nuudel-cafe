@@ -18,8 +18,8 @@ const GUEST_COUNTS = Array.from({ length: MAX_GUESTS }, (_, i) => i + 1);
 /** Date, time and party size. */
 export function BookingWhenFields({ form, texts, invalid }: BookingWhenFieldsProps): ReactElement {
   return (
-    <div className="grid grid-cols-[repeat(auto-fit,minmax(150px,1fr))] gap-x-4 gap-y-5">
-      <Field id="booking-date" label={texts.date} error={form.errors.date} className="col-span-full">
+    <div className="grid grid-cols-2 gap-x-4 gap-y-5 sm:grid-cols-[2fr_1fr_1fr]">
+      <Field id="booking-date" label={texts.date} error={form.errors.date} className="col-span-2 sm:col-span-1">
         <input
           id="booking-date"
           type="date"

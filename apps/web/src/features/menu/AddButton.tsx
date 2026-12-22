@@ -38,8 +38,8 @@ export function AddButton({ id, label, addedLabel, ariaLabel }: AddButtonProps):
           setAddedAt(Date.now());
         }}
         aria-label={ariaLabel}
-        className={`min-h-11 min-w-28 flex-none rounded border-2 px-3.5 text-[15px] font-bold transition-colors ${
-          added ? "border-pine bg-pine text-paper" : "border-gold bg-gold text-ink hover:border-gold-hover hover:bg-gold-hover"
+        className={`min-h-11 min-w-28 flex-none rounded border px-3.5 text-[15px] font-semibold transition-[color,background-color,border-color,scale] duration-150 motion-safe:active:scale-[0.97] ${
+          added ? "border-pine bg-pine text-paper" : "border-mist/60 text-paper hover:border-gold hover:bg-gold hover:text-ink"
         }`}
       >
         {added ? addedLabel : label}

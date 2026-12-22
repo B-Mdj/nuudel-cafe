@@ -15,7 +15,7 @@ export const en: Dictionary = {
     languageLabel: "Хэл / Language",
   },
   hero: {
-    eyebrow: "Sükhbaatar district · Daily 10:00–22:00",
+    info: "Sükhbaatar district · Daily 10:00–22:00",
     title: "Home-style Mongolian food in the city centre",
     line: "Order ahead, pay with QPay, and your food is ready when you walk in.",
     ctaMenu: "See the menu",
@@ -57,14 +57,12 @@ export const en: Dictionary = {
     },
   },
   visit: {
-    title: "Find us",
     address: "12 Seoul Street, Sükhbaatar district",
     city: "Ulaanbaatar",
     walkIn: "Walk-ins welcome",
     hoursTitle: "Opening hours",
     hours: [
-      { day: "Mon – Fri", time: "10:00–22:00" },
-      { day: "Sat – Sun", time: "10:00–22:00" },
+      { day: "Every day", time: "10:00–22:00" },
       { day: "Kitchen closes", time: "21:30" },
     ],
     call: "Call us",
@@ -80,7 +78,6 @@ export const en: Dictionary = {
     categories: {
       classics: "Freshly folded raw dumplings in neat rows",
       bakery: "Fried dough, torn open to show the soft inside",
-      drinks: "Milk being poured into black tea in a glass mug",
     },
   },
   cart: {

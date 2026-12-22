@@ -1,12 +1,10 @@
 import { menu } from "@nuudel/shared";
 import type { Locale } from "@nuudel/shared";
-import Image from "next/image";
 import type { ReactElement } from "react";
 import { categoryPhotos } from "@/assets/photos";
 import type { Dictionary } from "@/content/dictionary";
-import { AlkhanStrip } from "@/features/layout/AlkhanStrip";
 import { displayHeading } from "@/features/ui/styles";
-import { MenuRow } from "./MenuRow";
+import { MenuCategoryBlock } from "./MenuCategoryBlock";
 
 interface MenuSectionProps {
   readonly lang: Locale;
@@ -16,35 +14,25 @@ interface MenuSectionProps {
 
 export function MenuSection({ lang, texts, photoAlts }: MenuSectionProps): ReactElement {
   return (
-    <section id="menu" aria-labelledby="menu-title" className="on-dark scroll-mt-28 bg-navy px-5 pt-14 pb-18 text-paper lg:scroll-mt-20">
-      <div className="mx-auto flex max-w-340 flex-col gap-10">
-        <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-4">
-          <h2 id="menu-title" className={`${displayHeading} text-[clamp(40px,6.4vw,96px)]`}>
-            {texts.title}
-          </h2>
-          <p className="max-w-[38ch] leading-normal text-mist">{texts.sub}</p>
-        </div>
-        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,340px),1fr))] items-start gap-12">
-          {menu.map((category) => {
-            const photo = categoryPhotos[category.id];
+    <section id="menu" aria-labelledby="menu-title" className="on-dark scroll-mt-28 bg-navy text-paper lg:scroll-mt-20">
+      <div className="mx-auto max-w-340 px-5 pt-14 pb-20 lg:pt-20 lg:pb-28">
+        <h2 id="menu-title" className={`${displayHeading} text-[clamp(38px,5.4vw,76px)]`}>
+          {texts.title}
+        </h2>
+        <p className="mt-4 max-w-[52ch] text-lg leading-relaxed text-mist">{texts.sub}</p>
+        <div className="mt-10 grid gap-x-16 gap-y-16 lg:mt-14 lg:gap-y-20 xl:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+          {menu.map((category, index) => {
+            const src = categoryPhotos[category.id];
+            const lead = index === 0;
             return (
-              <div key={category.id} className="flex flex-col gap-4">
-                <AlkhanStrip size="small" />
-                <h3 className="font-display text-2xl font-extrabold text-gold">{category.name[lang]}</h3>
-                {photo ? (
-                  <Image
-                    src={photo}
-                    alt={photoAlts[category.id] ?? ""}
-                    placeholder="blur"
-                    sizes="(min-width: 1360px) 420px, (min-width: 768px) 33vw, 100vw"
-                    className="aspect-video w-full rounded object-cover"
-                  />
-                ) : null}
-                <ul>
-                  {category.items.map((item) => (
-                    <MenuRow key={item.id} item={item} lang={lang} texts={texts} />
-                  ))}
-                </ul>
+              <div key={category.id} className={lead ? "xl:col-span-2" : ""}>
+                <MenuCategoryBlock
+                  category={category}
+                  lang={lang}
+                  texts={texts}
+                  photo={src ? { src, alt: photoAlts[category.id] ?? "" } : undefined}
+                  lead={lead}
+                />
               </div>
             );
           })}

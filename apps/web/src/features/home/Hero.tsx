@@ -2,39 +2,43 @@ import Image from "next/image";
 import type { ReactElement } from "react";
 import { photos } from "@/assets/photos";
 import type { Dictionary } from "@/content/dictionary";
-import { buttonOutline, buttonPrimary, displayHeading } from "@/features/ui/styles";
+import { buttonPrimary, displayHeading } from "@/features/ui/styles";
 
 interface HeroProps {
   readonly texts: Dictionary["hero"];
   readonly alt: string;
 }
 
-const cta = "max-w-70 flex-[1_1_200px]";
+// Lines the text up with the max-w-340 sections below while the photo runs to the right edge.
+const alignLeft = "lg:pl-[max(1.25rem,calc((100%-85rem)/2+1.25rem))]";
 
 export function Hero({ texts, alt }: HeroProps): ReactElement {
   return (
-    <section className="mx-auto flex max-w-340 flex-wrap items-end gap-x-14 gap-y-8 px-5 pt-8 pb-12">
-      <div className="flex min-w-0 flex-[1_1_560px] flex-col gap-5">
-        <p className="text-[15px] font-semibold text-navy">{texts.eyebrow}</p>
-        <h1 className={`${displayHeading} text-[clamp(40px,7.4vw,112px)] leading-[1.02] text-navy`}>{texts.title}</h1>
-        <p className="max-w-[34ch] text-[clamp(18px,1.6vw,22px)] leading-[1.45]">{texts.line}</p>
-        <div className="mt-2 flex flex-wrap gap-3">
-          <a href="#menu" className={`${buttonPrimary} ${cta}`}>
+    <section className={`grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-x-14 ${alignLeft}`}>
+      <div className="flex flex-col items-start justify-center px-5 pt-9 pb-10 lg:px-0 lg:py-16">
+        <h1 className={`${displayHeading} text-[clamp(36px,4.4vw,64px)] text-navy`}>{texts.title}</h1>
+        <p className="mt-5 max-w-[36ch] text-lg leading-normal">{texts.line}</p>
+        <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-2">
+          <a href="#menu" className={buttonPrimary}>
             {texts.ctaMenu}
           </a>
-          <a href="#book" className={`${buttonOutline} ${cta}`}>
+          <a
+            href="#book"
+            className="inline-flex min-h-11 items-center font-semibold text-navy underline decoration-gold decoration-2 underline-offset-6 hover:decoration-navy"
+          >
             {texts.ctaBook}
           </a>
         </div>
+        <p className="mt-8 text-[15px] text-slate-dark tabular-nums lg:mt-12">{texts.info}</p>
       </div>
-      <div className="relative aspect-[4/5] max-h-170 min-w-0 flex-[1_1_440px] overflow-hidden rounded bg-mist">
+      <div className="relative aspect-[4/3] bg-mist lg:aspect-auto lg:min-h-[clamp(520px,46vw,700px)]">
         <Image
           src={photos.hero}
           alt={alt}
           fill
           preload
           placeholder="blur"
-          sizes="(min-width: 1360px) 600px, (min-width: 1040px) 45vw, 100vw"
+          sizes="(min-width: 1024px) 60vw, 100vw"
           className="object-cover"
         />
       </div>

@@ -13,22 +13,21 @@ interface VisitSectionProps {
 export function VisitSection({ texts, alt }: VisitSectionProps): ReactElement {
   return (
     <section id="visit" aria-labelledby="visit-title" className="scroll-mt-28 border-t-2 border-ink lg:scroll-mt-20">
-      <div className="mx-auto flex max-w-340 flex-wrap items-stretch gap-x-14 gap-y-10 px-5 pt-14 pb-16">
-        <div className="flex min-w-0 flex-[1_1_520px] flex-col gap-6">
-          <h2 id="visit-title" className={`${displayHeading} text-[clamp(40px,6.4vw,96px)] text-navy`}>
-            {texts.title}
+      <div className="mx-auto grid max-w-340 items-center gap-x-16 gap-y-10 px-5 pt-10 pb-20 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:pt-16 lg:pb-24">
+        <div className="flex min-w-0 flex-col gap-6 lg:order-last">
+          <h2 id="visit-title" className={`${displayHeading} text-[clamp(32px,4vw,56px)] text-navy`}>
+            {texts.address}
           </h2>
-          <p className="font-display text-[clamp(22px,2.4vw,32px)] leading-tight font-semibold">{texts.address}</p>
           <p className="text-slate-dark">
             {texts.city} · {texts.walkIn}
           </p>
-          <div className="flex max-w-115 flex-col border-t-2 border-ink">
-            <h3 className="pt-3 pb-1 text-sm font-bold text-navy">{texts.hoursTitle}</h3>
+          <div className="max-w-115">
+            <h3 className="pb-1 font-semibold">{texts.hoursTitle}</h3>
             <dl>
               {texts.hours.map((row) => (
-                <div key={row.day} className="flex justify-between gap-4 border-b border-mist py-3">
+                <div key={row.day} className="flex justify-between gap-4 py-1.5">
                   <dt>{row.day}</dt>
-                  <dd className="font-bold tabular-nums">{row.time}</dd>
+                  <dd className="font-semibold tabular-nums">{row.time}</dd>
                 </div>
               ))}
             </dl>
@@ -43,13 +42,13 @@ export function VisitSection({ texts, alt }: VisitSectionProps): ReactElement {
             <span className="font-semibold tabular-nums">{CAFE_PHONE.display}</span>
           </div>
         </div>
-        <div className="relative aspect-[4/3] min-w-0 flex-[1_1_440px] overflow-hidden rounded bg-mist">
+        <div className="relative aspect-[3/2] overflow-hidden rounded bg-mist">
           <Image
             src={photos.interior}
             alt={alt}
             fill
             placeholder="blur"
-            sizes="(min-width: 1360px) 620px, (min-width: 1040px) 45vw, 100vw"
+            sizes="(min-width: 1360px) 730px, (min-width: 1024px) 55vw, 100vw"
             className="object-cover"
           />
         </div>

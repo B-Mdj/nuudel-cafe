@@ -24,7 +24,7 @@ export function ConfirmationLayout({ homeHref, texts, badge, title, children }: 
           {badge}
         </p>
       ) : null}
-      <h1 className={`${displayHeading} text-[clamp(32px,6vw,56px)] leading-[1.05] text-navy`}>{title}</h1>
+      <h1 className={`${displayHeading} text-[clamp(32px,6vw,56px)] text-navy`}>{title}</h1>
       {children}
       <div className="mt-1 flex flex-wrap gap-3">
         <Link href={homeHref} className={`${buttonPrimary} flex-[1_1_200px]`}>
